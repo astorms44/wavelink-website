@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelink Intercom — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for the Wavelink Intercom iOS, iPadOS and watchOS app.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Wavelink Intercom &mdash; Privacy Policy</h1>
+    <p class="meta">
+      <strong>Effective date:</strong> August 20, 2026<br>
+      <strong>Applies to:</strong> the Wavelink Intercom app for iPhone, iPad and Apple Watch<br>
+      <strong>Publisher:</strong> Austin Storms<br>
+      <strong>Contact:</strong> <a href="mailto:stormsunity@gmail.com">stormsunity@gmail.com</a>
+    </p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <h2>TL;DR</h2>
+  <div class="callout">
+    <p>
+      We do not collect your data. We operate no servers, no analytics and no advertising, and
+      nothing you do in this app is transmitted to us. Wavelink Intercom is a client for a
+      Wavelink server that <strong>your own organization installs and controls</strong>. What the
+      app sends, it sends to that server &mdash; not to us.
+    </p>
+  </div>
+
+  <h2>Who controls your data</h2>
+  <p>
+    This matters more here than in most apps, so it is worth being precise. There are two
+    separate parties:
+  </p>
+  <ul>
+    <li>
+      <strong>Us (Austin Storms), the app developer.</strong> We publish the app. We run no
+      backend, receive no data from the app, and have no access to any Wavelink server.
+    </li>
+    <li>
+      <strong>Your organization, the server operator.</strong> Whoever runs your Wavelink server
+      &mdash; typically your employer, production company or venue &mdash; controls the accounts,
+      the channels and any data that reaches that server. They are the data controller for your
+      intercom use, and their own policies apply.
+    </li>
+  </ul>
+  <p>
+    If you want to know what is retained about your intercom activity, or want it deleted, your
+    Wavelink administrator is the person who can act on that. We hold nothing to delete.
+  </p>
+
+  <h2>What the app sends, and where it goes</h2>
+  <p>All of the following goes only to the Wavelink server address you enter at sign-in:</p>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr>
+      <td>Server address, username, password</td>
+      <td>To sign you in and obtain a session token.</td>
+    </tr>
+    <tr>
+      <td>Microphone audio</td>
+      <td>
+        Live intercom speech, sent only while you are keying a channel or a hot-mic mode is
+        deliberately enabled. It is streamed for mixing and distribution, not recorded by the app.
+      </td>
+    </tr>
+    <tr>
+      <td>Channel selection, talk and listen state, presence</td>
+      <td>So the server knows which channels to route to you and who is currently talking.</td>
+    </tr>
+    <tr>
+      <td>Connection quality measurements</td>
+      <td>Round-trip time and packet loss, so the operator's dashboard can show link health.</td>
+    </tr>
+  </table>
+  <p>
+    Whether the server keeps any of this, and for how long, is the operator's configuration
+    decision, not ours.
+  </p>
+
+  <h2>What stays on your device</h2>
+  <ul>
+    <li><strong>Credentials and session tokens</strong> &mdash; stored in the iOS Keychain.</li>
+    <li><strong>Preferences</strong> &mdash; channel banks, gains, button assignments, saved server addresses.</li>
+    <li>
+      <strong>Diagnostic logs</strong> &mdash; written to the app's own Documents folder so you can
+      hand them to your administrator or to us when reporting a problem. They are never uploaded
+      automatically. You can read or delete them in the Files app under
+      <code>On My iPhone &rarr; Wavelink</code>.
+    </li>
+    <li><strong>Paired Bluetooth button identifiers</strong> &mdash; so your push-to-talk button reconnects.</li>
+  </ul>
+  <p>Deleting the app removes all of it.</p>
+
+  <h2>Permissions, and why each is requested</h2>
+  <table>
+    <tr><th>Permission</th><th>Used for</th></tr>
+    <tr>
+      <td>Microphone</td>
+      <td>Speaking on the intercom. This is the core function of the app.</td>
+    </tr>
+    <tr>
+      <td>Camera</td>
+      <td>
+        Scanning an invite QR code from your administrator to fill in the server address. Nothing
+        is photographed, recorded, stored or transmitted &mdash; the frame is decoded and discarded.
+      </td>
+    </tr>
+    <tr>
+      <td>Bluetooth</td>
+      <td>
+        Pairing hardware push-to-talk buttons. This is a direct local connection to the button; no
+        Bluetooth data leaves your device.
+      </td>
+    </tr>
+    <tr>
+      <td>Local network</td>
+      <td>Finding and reaching a Wavelink server on the same network as your device.</td>
+    </tr>
+  </table>
+
+  <h2>Apple Watch</h2>
+  <p>
+    The Watch app is a remote control for the iPhone app. It talks only to your paired iPhone over
+    Apple's Watch Connectivity, has no network connection of its own, and stores nothing about you.
+  </p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>No analytics or usage tracking of any kind.</li>
+    <li>No advertising, and no advertising identifiers.</li>
+    <li>No tracking across apps or websites. We do not sell or share data, because we have none.</li>
+    <li>No third-party SDK collects data from this app.</li>
+    <li>No automatic crash or telemetry uploads to us.</li>
+    <li>No recording of intercom audio by the app.</li>
+  </ul>
+
+  <h2>Security</h2>
+  <ul>
+    <li>Credentials and tokens are held in the iOS Keychain.</li>
+    <li>
+      Intercom audio is encrypted with AES-256-GCM using keys derived per session, so voice traffic
+      is not readable in transit on the network.
+    </li>
+    <li>
+      Where the operator enables TLS, the app pins the server's certificate fingerprint, which
+      protects the connection even though these private servers cannot use a public certificate
+      authority.
+    </li>
+    <li>
+      <strong>One honest caveat:</strong> the server operator chooses whether to enable TLS. If they
+      have not, sign-in traffic to the server may travel unencrypted on their network. That is a
+      configuration decision on the server side. If it matters to you, ask your administrator
+      whether TLS is enabled.
+    </li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>
+    Wavelink Intercom is a professional production tool. It is not directed at children and we do
+    not knowingly collect information from anyone &mdash; of any age.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live you may have rights to access, correct, export or delete personal
+    data held about you. Because we hold none, those requests need to go to your Wavelink
+    administrator, who controls the server. If you are unsure who that is, or if you believe the
+    app itself is doing something this policy does not describe, write to us at
+    <a href="mailto:stormsunity@gmail.com">stormsunity@gmail.com</a> and we will help you work it out.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes materially, the effective date above changes and the change is listed
+    below. Since we collect nothing, we do not anticipate changes that reduce your privacy.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Questions, requests or concerns: <a href="mailto:stormsunity@gmail.com">stormsunity@gmail.com</a></p>
+
+  <h2>Changelog</h2>
+  <ul>
+    <li><strong>August 20, 2026</strong> &mdash; first publication, for Wavelink Intercom 1.0.</li>
+  </ul>
+
+  <footer>
+    &copy; 2026 Austin Storms.
+    <a href="index.html">Home</a> &middot;
+    <a href="support.html">Support</a>
+  </footer>
+</main>
+</body>
+</html>

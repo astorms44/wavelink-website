@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelink Intercom — Support</title>
+<meta name="description" content="Support, setup and troubleshooting for the Wavelink Intercom iOS, iPadOS and watchOS app.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Wavelink Intercom Support</h1>
+    <p class="tag">Setup, troubleshooting, and how to reach a human.</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <div class="callout">
+    <p>
+      <strong>Fastest route to help:</strong>
+      <a href="mailto:stormsunity@gmail.com">stormsunity@gmail.com</a>. If it is an audio or
+      connection problem, please attach your logs &mdash; see
+      <a href="#logs">Sending us your logs</a> at the bottom. They usually contain the answer.
+    </p>
+  </div>
+
+  <h2>What you need before you start</h2>
+  <ul class="req">
+    <li>iPhone or iPad running iOS 26 or later</li>
+    <li>A Wavelink server, running on a Mac at your facility or reachable over the internet</li>
+    <li>A server address, port, username and password from your Wavelink administrator</li>
+  </ul>
+  <p>
+    Wavelink Intercom is a client. It does not work on its own and there is no Wavelink cloud
+    service &mdash; your organization runs the server. If you do not have a server address and an
+    account, your administrator is the person to ask.
+  </p>
+
+  <h2>Signing in</h2>
+  <ol>
+    <li>Open the app.</li>
+    <li>
+      Enter the server address and port. An address looks like <code>192.168.1.10</code> or
+      <code>intercom.example.com</code>, with the port in the field beside it.
+    </li>
+    <li>Enter your username and password, then tap <strong>Sign in</strong>.</li>
+    <li>Allow the microphone and local network prompts. The app cannot pass audio without them.</li>
+  </ol>
+  <p>
+    If your administrator sent you an invite link or QR code, opening or scanning it fills in the
+    server details for you.
+  </p>
+
+  <h2>You will not hear anything on your own</h2>
+  <div class="callout">
+    <p>
+      An intercom carries other people's voices, so a channel with only you on it is correctly
+      silent. To test that audio works end to end you need a second person &mdash; or a second
+      device signed in as a different user. This is the single most common "it's broken" report,
+      and it is almost always this.
+    </p>
+  </div>
+
+  <h2>Talking</h2>
+  <ul>
+    <li><strong>Push to talk</strong> &mdash; press and hold a channel key. Release to stop.</li>
+    <li><strong>Latching</strong> &mdash; latch a channel open when you need both hands.</li>
+    <li><strong>Hardware buttons</strong> &mdash; pair a Bluetooth push-to-talk button in Settings to key the mic without looking at the screen. Up to four.</li>
+    <li><strong>Apple Watch</strong> &mdash; mirrors your talk controls. It works through your paired iPhone, so the iPhone needs to be signed in and nearby.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+
+  <h3>I can't sign in</h3>
+  <ul>
+    <li>Check the address and the port &mdash; the port is easy to miss and easy to get wrong.</li>
+    <li>Confirm the server is actually running, with your administrator.</li>
+    <li>
+      If the server is at your facility, make sure your device is on the right network. Some guest
+      Wi-Fi networks isolate clients and cannot reach it at all.
+    </li>
+    <li>If you are on a corporate VPN, try with it off. VPN routing is a common culprit.</li>
+  </ul>
+
+  <h3>I'm signed in but hear nothing</h3>
+  <ul>
+    <li>First: is anyone else on the channel? See the section above.</li>
+    <li>Check the connection indicator in the toolbar, then open the diagnostics sheet from it. It reports whether the audio transport is live.</li>
+    <li>Check that the channel is one you have listen permission for &mdash; your administrator sets that.</li>
+    <li>Check your device volume, and the master monitor level in the app.</li>
+    <li>Confirm the microphone permission was granted, in the iOS Settings app under Wavelink.</li>
+  </ul>
+
+  <h3>Nobody can hear me</h3>
+  <ul>
+    <li>Confirm you have talk permission on that channel &mdash; listen and talk are granted separately.</li>
+    <li>Check that the app is not muted, and that a hardware button is not stuck.</li>
+    <li>If you use Bluetooth headphones, check the app is using the microphone you expect.</li>
+  </ul>
+
+  <h3>Audio breaks up or sounds wrong</h3>
+  <ul>
+    <li>Wi-Fi is usually the cause. Try moving closer to an access point, or switch to cellular to compare.</li>
+    <li>The jitter buffer setting trades latency for resilience &mdash; a larger buffer survives a worse network.</li>
+    <li>In a car over Bluetooth, expect narrower audio. Car hands-free links carry a much lower bandwidth than headphones.</li>
+  </ul>
+
+  <h3>Audio stops when I switch to another app</h3>
+  <p>
+    It should not &mdash; the app keeps playing in the background deliberately. If it stops, that is
+    a bug worth reporting, and the logs will show why. Please do send them.
+  </p>
+
+  <h2 id="logs">Sending us your logs</h2>
+  <p>
+    The app keeps a rolling diagnostic log on the device. It is never uploaded anywhere on its own;
+    you have to hand it over deliberately.
+  </p>
+  <ol>
+    <li>Open the <strong>Files</strong> app.</li>
+    <li>Go to <strong>On My iPhone</strong> (or On My iPad) &rarr; <strong>Wavelink</strong> &rarr; <strong>WavelinkLogs</strong>.</li>
+    <li>Share the most recent file to us by email.</li>
+  </ol>
+  <p>
+    Roughly when the problem happened helps a lot &mdash; it tells us where to look in the file.
+  </p>
+
+  <h2>Accounts</h2>
+  <p>
+    Accounts are created and removed by your Wavelink administrator on your organization's server,
+    not in the app and not by us. To change your password, get access to a different channel, or
+    have your account deleted, contact your administrator. You can sign out at any time from
+    Settings.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:stormsunity@gmail.com">stormsunity@gmail.com</a></p>
+  <p class="muted">
+    This is a small operation, not a 24-hour desk &mdash; but every message is read and answered.
+    If your intercom is down mid-show, your Wavelink administrator will be faster than we can be.
+  </p>
+
+  <footer>
+    &copy; 2026 Austin Storms.
+    <a href="index.html">Home</a> &middot;
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</main>
+</body>
+</html>
