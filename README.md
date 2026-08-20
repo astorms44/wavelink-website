@@ -41,6 +41,21 @@ Access and deletion requests therefore go to the customer's Wavelink administrat
 Keep that distinction if you edit the policy — collapsing it into "we collect nothing" would be
 misleading, and collapsing it into "we collect this" would be wrong.
 
+## What the Security section may and may not claim
+
+TLS is **unconditional** on the server (`DeploymentConfig.tlsEnabled` is a hard-coded `true`,
+commented "Always on, not configurable"), so the policy must NOT say TLS is an operator choice.
+
+But do not over-claim either: the server accepts cleartext on the same port by design
+(`tlsSharePort` first-byte sniffing), and the client only infers `https` for a literal `:443`
+(`WavelinkAPI.normalizeUserTypedHost`) — so a hand-typed `host:20101` connects in cleartext.
+Invite-link sign-ins do get TLS, because the link provisions the https address *and* the
+certificate pin together.
+
+The published text therefore says what is unconditionally true — audio is always AES-256-GCM
+encrypted, TLS is always enabled server-side, the certificate is pinned — and does not assert
+that every session is TLS. Revisit once the client scheme-persistence fix (R5) ships.
+
 ## Updating
 
 ```bash

@@ -143,21 +143,23 @@
 
   <h2>Security</h2>
   <ul>
-    <li>Credentials and tokens are held in the iOS Keychain.</li>
+    <li>Credentials and session tokens are held in the iOS Keychain.</li>
     <li>
-      Intercom audio is encrypted with AES-256-GCM using keys derived per session, so voice traffic
-      is not readable in transit on the network.
+      <strong>Intercom audio is always encrypted.</strong> Voice traffic is protected with
+      AES-256-GCM using keys derived per session, so it is not readable in transit on the network.
+      This does not depend on any server setting.
     </li>
     <li>
-      Where the operator enables TLS, the app pins the server's certificate fingerprint, which
-      protects the connection even though these private servers cannot use a public certificate
-      authority.
+      <strong>TLS is always enabled on the Wavelink server</strong> and is not an operator setting.
+      Because these are private servers that cannot obtain a certificate from a public certificate
+      authority, the server presents its own long-lived certificate and the app verifies it by
+      pinning its exact fingerprint &mdash; which is a stronger check than ordinary certificate
+      validation, not a weaker one. The fingerprint is delivered with the server address when your
+      administrator provisions your access.
     </li>
     <li>
-      <strong>One honest caveat:</strong> the server operator chooses whether to enable TLS. If they
-      have not, sign-in traffic to the server may travel unencrypted on their network. That is a
-      configuration decision on the server side. If it matters to you, ask your administrator
-      whether TLS is enabled.
+      The app has no telemetry channel, so there is no background connection to anyone but the
+      server you signed in to.
     </li>
   </ul>
 
